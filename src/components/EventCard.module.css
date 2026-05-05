@@ -1,0 +1,152 @@
+.card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  padding: 26px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  box-shadow: 0 4px 20px var(--shadow);
+  animation: fadeInUp 0.4s ease both;
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 4px 14px;
+  font-size: 0.68rem;
+  font-weight: 800;
+  color: var(--text3);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  width: fit-content;
+}
+
+.emoji {
+  font-size: 3rem;
+  filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.4));
+  line-height: 1;
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: 1.7rem;
+  color: var(--gold);
+  line-height: 1.2;
+}
+
+.desc {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text2);
+  line-height: 1.7;
+  max-width: 58ch;
+}
+
+/* ── Choices ── */
+.choicesLabel {
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: var(--text3);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.choices {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.choice {
+  background: var(--bg3);
+  border: 2px solid var(--border);
+  border-radius: var(--rs);
+  padding: 14px 18px;
+  text-align: left;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  color: var(--text);
+  transition: border-color 0.2s, background 0.2s, transform 0.2s;
+}
+
+.choice:hover:not(:disabled) {
+  border-color: var(--green);
+  background: rgba(76, 175, 80, 0.08);
+  transform: translateX(4px);
+}
+
+.choice:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.choice.selected {
+  border-color: var(--gold);
+  background: rgba(249, 168, 37, 0.1);
+  opacity: 1;
+  transform: none;
+}
+
+.letter {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  color: var(--gold);
+  line-height: 1;
+  flex-shrink: 0;
+  width: 26px;
+}
+
+.choiceBody {
+  flex: 1;
+}
+
+.choiceLabel {
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: var(--text);
+  margin-bottom: 5px;
+}
+
+/* ── Impact chips ── */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.chip {
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text2);
+}
+
+.chipPos { background: rgba(105, 240, 174, 0.12); color: #69f0ae; }
+.chipNeg { background: rgba(229,  57,  53, 0.12); color: #ef9a9a; }
+
+/* ── Vote hint ── */
+.hint {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  background: rgba(249, 168, 37, 0.08);
+  border: 1px solid rgba(249, 168, 37, 0.3);
+  border-radius: var(--rs);
+  padding: 11px 15px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--gold);
+}

@@ -1,0 +1,90 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+.card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  padding: 12px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  box-shadow: 0 2px 10px var(--shadow);
+  transition: transform 0.2s;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.emoji {
+  font-size: 1.9rem;
+  line-height: 1;
+}
+
+.count {
+  font-family: var(--font-display);
+  font-size: 1.9rem;
+  line-height: 1;
+  transition: color 0.5s;
+}
+
+.name {
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: var(--text2);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+/* Progress track */
+.track {
+  background: var(--bg);
+  border-radius: 999px;
+  height: 9px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+
+.fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--green);
+  transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1), background 0.5s;
+}
+
+.fill.forest {
+  background: linear-gradient(90deg, var(--green2), var(--lime));
+}
+
+.fill.danger {
+  background: linear-gradient(90deg, var(--amber), var(--red));
+}
+
+/* Delta badge */
+.delta {
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 1px 8px;
+  border-radius: 999px;
+  display: inline-block;
+  animation: fadeInUp 0.25s ease both;
+}
+
+.pos  { background: rgba(105, 240, 174, 0.13); color: #69f0ae; }
+.neg  { background: rgba(229, 57,  53,  0.13); color: #ef9a9a; }
+.zero { background: rgba(255, 255, 255, 0.06); color: var(--text2); }
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(4px); }
+  to   { opacity: 1; transform: translateY(0);   }
+}

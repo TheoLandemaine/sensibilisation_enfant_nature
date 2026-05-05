@@ -1,0 +1,102 @@
+/* ─── FONTS ────────────────────────────────────────────────── */
+/* Loaded via <link> in index.html */
+
+/* ─── RESET ────────────────────────────────────────────────── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ─── DESIGN TOKENS ────────────────────────────────────────── */
+:root {
+  /* Backgrounds */
+  --bg:     #0c1a0e;
+  --bg2:    #101f12;
+  --bg3:    #162b19;
+
+  /* Panels */
+  --panel:  #1a3020;
+  --panel2: #1f3826;
+  --border: #2a5234;
+
+  /* Greens */
+  --green:  #4caf50;
+  --green2: #2e7d32;
+  --lime:   #8bc34a;
+
+  /* Accents */
+  --gold:   #f9a825;
+  --amber:  #ff8f00;
+  --red:    #e53935;
+  --sky:    #4fc3f7;
+
+  /* Text */
+  --text:   #e8f5e9;
+  --text2:  #a5d6a7;
+  --text3:  #66bb6a;
+
+  /* Misc */
+  --shadow: rgba(0, 0, 0, 0.55);
+  --r:      14px;
+  --rs:     10px;
+
+  /* Typography */
+  --font-body:    'Nunito', sans-serif;
+  --font-display: 'Fredoka One', cursive;
+}
+
+/* ─── BASE ─────────────────────────────────────────────────── */
+html,
+body,
+#root {
+  min-height: 100vh;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* Ambient background glow */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 70% 60% at 15% 85%, rgba(25, 80, 35, 0.22) 0%, transparent 60%),
+    radial-gradient(ellipse 55% 70% at 85% 15%, rgba(15, 60, 25, 0.18) 0%, transparent 60%),
+    radial-gradient(ellipse 40% 40% at 50% 50%, rgba(8, 30, 12, 0.3)  0%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+button {
+  font-family: var(--font-body);
+  cursor: pointer;
+}
+
+/* ─── KEYFRAMES ────────────────────────────────────────────── */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0);    }
+}
+
+@keyframes flashUp {
+  0%, 100% { color: var(--text); }
+  50%       { color: #69f0ae;    }
+}
+
+@keyframes flashDown {
+  0%, 100% { color: var(--text); }
+  50%       { color: #ef9a9a;    }
+}
+
+.animate-in  { animation: fadeInUp 0.45s ease both; }
+.flash-up    { animation: flashUp   0.6s ease; }
+.flash-down  { animation: flashDown 0.6s ease; }

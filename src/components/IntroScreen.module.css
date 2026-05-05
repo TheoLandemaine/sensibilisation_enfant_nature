@@ -1,0 +1,106 @@
+.screen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 82vh;
+  gap: 26px;
+  text-align: center;
+  animation: fadeInUp 0.55s ease both;
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.logo {
+  font-size: 5rem;
+  line-height: 1;
+  filter: drop-shadow(0 8px 24px rgba(76, 175, 80, 0.65));
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: 3.6rem;
+  color: var(--lime);
+  line-height: 1;
+}
+
+.sub {
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--text2);
+  max-width: 50ch;
+  line-height: 1.65;
+}
+
+/* ── Species chips ── */
+.chips {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  max-width: 720px;
+  width: 100%;
+}
+
+.chip {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  padding: 16px 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+}
+
+.chipEmoji { font-size: 1.7rem; line-height: 1; }
+
+.chipVal {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  color: var(--gold);
+  line-height: 1;
+}
+
+.chipLabel {
+  font-size: 0.7rem;
+  color: var(--text2);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  text-align: center;
+}
+
+/* ── CTA ── */
+.cta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.startBtn {
+  background: linear-gradient(135deg, var(--green2), var(--lime));
+  color: var(--bg);
+  border: none;
+  border-radius: var(--r);
+  padding: 17px 50px;
+  font-family: var(--font-display);
+  font-size: 1.55rem;
+  letter-spacing: 0.03em;
+  transition: transform 0.2s, box-shadow 0.2s;
+  box-shadow: 0 6px 22px rgba(76, 175, 80, 0.45);
+}
+
+.startBtn:hover {
+  transform: translateY(-3px) scale(1.03);
+  box-shadow: 0 12px 30px rgba(76, 175, 80, 0.6);
+}
+
+.ctaSub {
+  font-size: 0.8rem;
+  color: var(--text2);
+  font-weight: 600;
+}
